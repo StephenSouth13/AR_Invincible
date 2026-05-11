@@ -1,0 +1,85 @@
+# --- [ UNITY CORE ] ---
+# Chặn mọi thư mục rác ở bất kỳ cấp độ nào để tránh lỗi "Files too large"
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Bb]uild/
+**/[Bb]uilds/
+**/[Ll]ogs/
+**/[Mm]emoryCaptures/
+**/[Pp]ackageCache/
+**/[Aa]ssetBackups/
+**/[Uu]ser[Ss]ettings/
+
+# --- [ IDE & COMPILER ] ---
+.vs/
+.gradle/
+.idea/
+.vscode/
+.vsCode/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.shader
+*.orig
+*.obj
+*.dwlt
+ExportedObj/
+.consulo/
+
+# --- [ OS & BROWSERS ] ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# --- [ BUILD PRODUCTS & HEAVY FILES ] ---
+# Chặn các file thực thi nặng gây lỗi push GitHub (>100MB)
+*.apk
+*.aab
+*.unitypackage
+*.exe
+*.zip
+*.rar
+*.7z
+*.dylib
+*.so
+*.dll
+node_modules/
+
+# --- [ ASSETS & PLUGINS SPECIFIC ] ---
+# Chặn các folder Temp trong dự án cũ như Survival 3D
+**/Assets/Survival 3D/Prefabs/Temp/
+# Chặn các công cụ của Asset Store
+Assets/AssetStoreTools*
+
+# --- [ META FILES RULES ] ---
+# KHÔNG chặn file .meta của những file quan trọng đang sử dụng
+!/[Aa]ssets/**/*.meta
+!/[Pp]ackages/**/*.meta
+!/[Pp]roject[Ss]ettings/**/*.meta
+
+# Chỉ chặn file .meta nếu file gốc của nó cũng bị chặn
+**/[Ll]ibrary.meta
+**/[Tt]emp.meta
+**/[Oo]bj.meta
+**/[Bb]uild.meta
+**/[Ll]ogs.meta
+**/[Uu]ser[Ss]ettings.meta
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
