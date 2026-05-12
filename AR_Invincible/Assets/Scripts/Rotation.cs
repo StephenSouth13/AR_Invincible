@@ -1,38 +1,30 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Rotation : MonoBehaviour
 {
-    public float rotationSpeed = 100f;
-    private GameObject currentCharacter;
-
-    // Hàm này để script Switcher gán nhân vật đang hiện vào
-    public void SetCurrentCharacter(GameObject character) {
-        currentCharacter = character;
-    }
+    public GameObject currentCharacter;
+    public float rotationSpeed = 0.2f;
 
     void Update()
     {
-        if (currentCharacter == null || !currentCharacter.activeSelf) return;
-
-        // Auto rotate (Showcase mode)
-        currentCharacter.transform.Rotate(0, rotationSpeed * Time.deltaTime, 0);
-
-        // Xoay bằng chuột (PC Debug)
-        if (Input.GetMouseButton(0))
+        // Kiểm tra xem có đang chạm màn hình (hoặc nhấn chuột) không
+        if (Pointer.current != null && Pointer.current.press.isPressed)
         {
-            float rotX = Input.GetAxis("Mouse X") * rotationSpeed * Time.deltaTime;
-            currentCharacter.transform.Rotate(0, -rotX, 0);
-        }
+            // Lấy độ lệch (delta) khi di chuyển ngón tay/chuột
+            Vector2 delta = Pointer.current.delta.ReadValue();
 
-        // Xoay bằng vuốt (Mobile)
-        if (Input.touchCount == 1)
-        {
-            Touch touch = Input.GetTouch(0);
-            if (touch.phase == TouchPhase.Moved)
+            if (currentCharacter != null)
             {
-                float rot = touch.deltaPosition.x * rotationSpeed * 0.01f * Time.deltaTime;
-                currentCharacter.transform.Rotate(0, -rot, 0);
+                // Xoay nhân vật quanh trục Y dựa trên độ lệch X
+                currentCharacter.transform.Rotate(0, -delta.x * rotationSpeed, 0);
             }
         }
+    }
+
+    // Hàm này được CharacterSwitcher gọi để gán nhân vật đang hiện
+    public void SetCurrentCharacter(GameObject target)
+    {
+        currentCharacter = target;
     }
 }

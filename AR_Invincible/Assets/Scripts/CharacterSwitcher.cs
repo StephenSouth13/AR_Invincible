@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 public class CharacterSwitcher : MonoBehaviour
 {
     [Header("Danh sách nhân vật")]
@@ -30,4 +30,17 @@ public class CharacterSwitcher : MonoBehaviour
             }
         }
     }
+    void Update() {
+    if (Input.GetMouseButtonDown(0)) { // Hoặc chạm màn hình
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        RaycastHit hit;
+        if (Physics.Raycast(ray, out hit)) {
+            // Nếu chạm đúng vào nhân vật
+            Animator anim = hit.transform.GetComponent<Animator>();
+            if (anim != null) {
+                anim.SetTrigger("isPunching");
+            }
+        }
+    }
+}
 }
